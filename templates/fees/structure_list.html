@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% block title %}Fee Structure{% endblock %}
+{% block page_title %}Fee Structure{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <div></div>
+    <a href="{% url 'fee_structure_create' %}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Fee Type</a>
+</div>
+<div class="row g-3">
+    {% for s in structures %}
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius:12px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="fw-bold">{{ s.get_fee_type_display }}</h6>
+                        <div class="text-muted small">{{ s.academic_year }}</div>
+                    </div>
+                    <div class="fs-4 fw-bold text-primary">₹{{ s.amount }}</div>
+                </div>
+                <div class="text-muted small mt-2">Due: {{ s.due_date }}</div>
+                {% if s.description %}<p class="text-muted small mt-2">{{ s.description }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}<div class="col-12 text-center py-5 text-muted">No fee structures defined</div>{% endfor %}
+</div>
+{% endblock %}

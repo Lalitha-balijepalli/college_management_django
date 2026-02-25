@@ -1,0 +1,20 @@
+{% extends "base/base.html" %}
+{% block title %}Add Fee Structure{% endblock %}
+{% block page_title %}Add Fee Structure{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm" style="border-radius:12px;max-width:600px;">
+    <div class="card-body p-4">
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}<div class="mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>{{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+            </div>{% endfor %}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="{% url 'fee_structure_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
